@@ -1,0 +1,57 @@
+<sly data-sly-use.model="com.yamuna.newsportal.core.models.SidebarModel"/>
+
+<div class="sidebar">
+
+    <!-- Header Section -->
+    <div class="header">
+
+        <a href="${model.logoLink}">
+            <img src="${model.logoPath}" alt="Logo" width="50" height="50"/>
+        </a>
+
+        <img src="${model.logoMobileImage}" alt="Mobile Logo" width="50" height="50"/>
+
+        <p>Enable Switch : ${model.enableSwitch}</p>
+
+    </div>
+
+    <!-- Header Links -->
+    <div class="header-links">
+
+        <ul data-sly-list.item="${model.links}">
+            <li>
+                <p>${item.name}</p>
+                <img src="${item.image}" alt="Header Image" width="50" height="50"/>
+            </li>
+        </ul>
+
+    </div>
+
+    <!-- Sidebar Navigation -->
+
+    <div class="navigation">
+
+        <div data-sly-list.nav="${model.navigation}">
+
+            <img src="${nav.desktopIcon}" alt="Desktop Icon" width="50" height="50"/>
+            <img src="${nav.mobileIcon}" alt="Mobile Icon" width="50" height="50"/>
+
+            <ul data-sly-list.link="${nav.nestedLinks}">
+                <li>
+                    <a href="${link.navURL}">
+                        ${link.navURL}
+                    </a>
+                </li>
+            </ul>
+
+        </div>
+
+    </div>
+
+    <!-- Region -->
+
+    <div class="region">
+        <p>Country : ${model.country}</p>
+    </div>
+
+</div>

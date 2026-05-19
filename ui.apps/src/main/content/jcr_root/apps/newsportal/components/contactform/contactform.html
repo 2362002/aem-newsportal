@@ -1,0 +1,61 @@
+<form id="contactForm">
+    Name: <input type="text" id="name"><br><br>
+    Email: <input type="text" id="email"><br><br>
+    Mobile: <input type="text" id="mobile"><br><br>
+
+    <!-- Hidden field -->
+    <input type="hidden" id="path">
+
+    <button type="button" onclick="submitForm()">Submit</button>
+</form>
+
+<script>
+window.onload = function() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const editPath = urlParams.get('editPath');
+
+    if (editPath) {
+        console.log("Edit mode for:", editPath);
+
+        // store path
+        document.getElementById("path").value = editPath;
+
+        // fetch data
+        $.ajax({
+            type: "GET",
+            url: "/bin/getUserServlet",
+            data: { path: editPath },
+            success: function(data) {
+                var res = JSON.parse(data);
+
+                document.getElementById("name").value = res.name;
+                document.getElementById("email").value = res.email;
+                document.getElementById("mobile").value = res.mobile;
+            }
+        });
+    }
+};
+
+function submitForm() {
+    var name = document.getElementById("name").value;
+    var email = document.getElementById("email").value;
+    var mobile = document.getElementById("mobile").value;
+    var path = document.getElementById("path").value;
+
+    $.ajax({
+        type: "GET",
+        url: "/bin/contactServlet",
+        data: {
+            name: name,
+            email: email,
+            mobile: mobile,
+            path: path   // important
+        },
+        success: function() {
+            alert("Saved Successfully");
+            var currentPage = window.location.pathname;
+            window.location.href = currentPage;
+        }
+    });
+}
+</script>

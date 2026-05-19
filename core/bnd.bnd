@@ -1,0 +1,9 @@
+Import-Package: \
+ com.day.cq.*;version='[1.0,3)',\
+ org.apache.sling.*;version='[1.0,3)',\
+ org.osgi.*;version='[1.0,3)',\
+ com.mysql.cj.jdbc,\
+ java.sql,\
+ javax.sql,\
+ *;resolution:=optional
+

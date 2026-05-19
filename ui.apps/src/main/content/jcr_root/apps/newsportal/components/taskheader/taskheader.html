@@ -1,0 +1,14 @@
+<sly data-sly-use.header="com.yamuna.newsportal.core.models.TaskHeaderModel"></sly>
+<h2>${header.text}</h2>
+<img src="${header.image}" width="120" height="120"/>
+
+<sly data-sly-test="${header.check}">
+     <h3>Header Enabled</h3>
+</sly>
+
+<sly data-sly-test="${header.employees}">
+     <div data-sly-list.item="${header.employees}">
+          <h3>Title: ${item.title}</h3>
+          <p>DOB: ${item.dob}</p>
+     </div>
+</sly>

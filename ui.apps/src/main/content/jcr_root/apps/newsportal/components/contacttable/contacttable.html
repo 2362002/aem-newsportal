@@ -1,0 +1,61 @@
+<sly data-sly-use.model="com.yamuna.newsportal.core.models.ContactModel">
+
+<table border="1">
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Mobile</th>
+        <th>Actions</th>
+    </tr>
+
+    <sly data-sly-list.user="${model.users}">
+        <tr>
+            <td>${user.valueMap.name}</td>
+            <td>${user.valueMap.email}</td>
+            <td>${user.valueMap.mobile}</td>
+
+            <td>
+                <button data-path="${user.path}" onclick="editUser(this)">Edit</button>
+                <button data-path="${user.path}" onclick="deleteUser(this)">Delete</button>
+            </td>
+        </tr>
+    </sly>
+
+</table>
+
+</sly>
+
+<script>
+function deleteUser(btn) {
+    var path = btn.getAttribute("data-path");
+    
+    console.log("Deleting path:", path); // DEBUG
+
+    if (!path) {
+        alert("Path is empty!");
+        return;
+    }
+    
+    $.ajax({
+        type: "GET",
+        url: "/bin/deleteServlet",
+        data: { path: path },
+        success: function(response) {
+            alert(response);
+            location.reload();
+        }
+    });
+}
+
+function editUser(btn) {
+    var path = btn.getAttribute("data-path");
+
+    var currentPage = window.location.pathname;
+
+    window.location.href = currentPage + "?editPath=" + path;
+}
+
+</script>
+
+
+

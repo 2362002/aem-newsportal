@@ -1,0 +1,13 @@
+<sly data-sly-use.carousel="com.yamuna.newsportal.core.models.CarouselTaskModel"/>
+
+<div data-sly-list.item="${carousel.carouselItems}">
+
+   <h2>${item.valueMap.title}</h2>
+
+   <img src="${item.valueMap.image}" width="120" height="120"/>
+
+   <ul data-sly-list.describe="${item.valueMap.descriptions}">
+      <li>${describe}</li>
+   </ul>
+
+</div>

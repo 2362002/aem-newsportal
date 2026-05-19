@@ -1,0 +1,10 @@
+#base=js
+sample.js
+text.js
+content.js
+
+jquery-3.4.1.js
+bootstrap.bundle.js
+easing.js
+slick.js
+main.js

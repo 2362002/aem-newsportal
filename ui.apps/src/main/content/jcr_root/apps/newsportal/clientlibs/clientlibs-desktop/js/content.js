@@ -1,0 +1,1 @@
+var courseContent = "AEM Introduction";
